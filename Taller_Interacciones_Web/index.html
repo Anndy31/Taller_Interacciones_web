@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio JS - Fundamentos lógicos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <main class="container py-5">
+
+        <!-- Formulario de evaluación -->
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h1 class="h4 mb-3">Evaluador académico</h1>
+                <p class="text-muted">Ingrese los datos y calcule el estado del estudiante.</p>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input id="nombre" type="text" class="form-control" placeholder="Ejemplo: Andy Tomalo">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="carrera" class="form-label">Carrera</label>
+                        <select id="carrera" class="form-select">
+                            <option value="">Seleccione...</option>
+                            <option value="TI">Tecnologías de la Información</option>
+                            <option value="Software">Software</option>
+                            <option value="Sistemas">Sistemas</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="nota1" class="form-label">Nota 1</label>
+                        <input id="nota1" type="number" class="form-control" min="0" max="20" step="0.01"placeholder="Ejemplo: 0-20">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="nota2" class="form-label">Nota 2</label>
+                        <input id="nota2" type="number" class="form-control" min="0" max="20" step="0.01" placeholder="Ejemplo: 0-20">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="nota3" class="form-label">Nota 3</label>
+                        <input id="nota3" type="number" class="form-control" min="0" max="20" step="0.01" placeholder="Ejemplo: 0-20">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label for="nota4" class="form-label">Nota 4</label>
+                        <input id="nota4" type="number" class="form-control" min="0" max="20" step="0.01" placeholder="Ejemplo: 0-20">
+                    </div>
+                </div>
+
+                <button id="btnEvaluar" class="btn btn-primary mt-4">Evaluar</button>
+                <button id="btnLimpiar" class="btn btn-outline-secondary mt-4">Limpiar</button>
+
+                <!-- Resultado principal -->
+                <div id="resultado" class="alert mt-4 d-none"></div>
+
+                <!-- Beca académica -->
+                <div id="resultadoBeca" class="alert mt-2 d-none"></div>
+
+                <!-- Estadísticas de notas -->
+                <div id="resultadoNotas" class="alert alert-info mt-2 d-none"></div>
+
+                <!-- Recomendación -->
+                <div id="resultadoRecomendacion" class="alert alert-secondary mt-2 d-none"></div>
+
+                <!-- JSON -->
+                <pre id="salidaJSON" class="bg-dark text-white p-3 rounded mt-3 d-none"></pre>
+            </div>
+        </section>
+
+        <!-- Historial de estudiantes -->
+        <section class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="h5 mb-3">Historial del curso</h2>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                        <input id="campoBusqueda" type="text" class="form-control" placeholder="Buscar estudiante por nombre...">
+                    </div>
+                    <div class="col-auto">
+                        <button id="btnBuscar" class="btn btn-outline-primary">Buscar</button>
+                    </div>
+                    <div class="col-auto">
+                        <button id="btnListar" class="btn btn-outline-secondary">Listar estudiantes</button>
+                    </div>
+                    <div class="col-auto">
+                        <button id="btnRanking" class="btn btn-outline-dark">Ver ranking</button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de totales -->
+                <div id="tarjetaTotales" class="alert alert-light border d-none"></div>
+
+                <!-- Resultado de búsqueda -->
+                <div id="resultadoBusqueda" class="alert mt-2 d-none"></div>
+
+                <!-- Tabla de historial -->
+                <div id="tablaHistorial" class="d-none">
+                    <table class="table table-bordered table-hover mt-3">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Promedio</th>
+                                <th>Estado</th>
+                                <th>Beca</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
